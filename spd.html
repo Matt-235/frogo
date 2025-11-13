@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frog Run - Pitch Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka+One&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #76c442;
+            --dark-green: #2d5016;
+            --light-green: #9fd65f;
+            --accent-green: #5da632;
+            --bg-gradient: linear-gradient(135deg, #2d5016 0%, #1a3a0f 50%, #0f2509 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: var(--bg-gradient);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(118, 196, 66, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(118, 196, 66, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(118, 196, 66, 0.06) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, -30px); }
+        }
+
+        .floating-leaves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: floatLeaf linear infinite;
+        }
+
+        @keyframes floatLeaf {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .nav {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 40px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(118, 196, 66, 0.3);
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .nav-dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--primary-green);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: transparent;
+            border: 2px solid var(--primary-green);
+            box-shadow: 0 0 20px var(--primary-green);
+        }
+
+        .nav-dot.active::after {
+            width: 100%;
+            height: 100%;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .hero {
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(118, 196, 66, 0.3) 0%, transparent 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(118, 196, 66, 0.1), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 6em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(118, 196, 66, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px var(--primary-green)); }
+            to { filter: drop-shadow(0 0 40px var(--primary-green)); }
+        }
+
+        .hero .tagline {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2em;
+            color: var(--primary-green);
+            margin-bottom: 18px;
+            text-shadow: 2px 2px 0px #000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .interactive-frog {
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            font-size: 8em;
+            animation: jump 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .interactive-frog:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            padding: 60px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(118, 196, 66, 0.4);
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--light-green), var(--primary-green));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .card h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5em;
+            margin-bottom: 40px;
+            color: var(--primary-green);
+            text-align: center;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            font-size: 2em;
+            margin: 40px 0 20px;
+            color: var(--light-green);
+            position: relative;
+        }
+
+        .card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .card p, .card li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .card ul li:hover {
+            padding-left: 50px;
+            transform: translateX(10px);
+        }
+
+        .card ul li:before {
+            content: "🐸";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .highlight-box {
+            background: rgba(118, 196, 66, 0.12);
+            border-left: 5px solid var(--primary-green);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .grid-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(118, 196, 66, 0.2);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(118, 196, 66, 0.1) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .grid-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            border-color: var(--primary-green);
+            box-shadow: 0 20px 50px rgba(118, 196, 66, 0.3);
+        }
+
+        .grid-item h4 {
+            color: var(--primary-green);
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 18px;
+            border-radius: 18px;
+            transition: all 0.4s;
+            border: 1px solid rgba(118, 196, 66, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-green);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover::after {
+            transform: scaleY(1);
+        }
+
+        .feature-item:hover {
+            background: rgba(118, 196, 66, 0.12);
+            transform: translateX(12px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(118, 196, 66, 0.18);
+        }
+
+        .feature-icon {
+            font-size: 2.6em;
+            min-width: 60px;
+            filter: drop-shadow(0 0 10px rgba(118, 196, 66, 0.5));
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.05) rotate(6deg);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.2em;
+            color: var(--primary-green);
+            font-weight: 900;
+            display: block;
+            text-shadow: 0 0 20px var(--primary-green);
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 8px;
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-section {
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(118, 196, 66, 0.4) 0%, transparent 70%);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 50px;
+            margin: 12px 10px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 12px 30px rgba(118, 196, 66, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 18px 40px rgba(118, 196, 66, 0.35);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 60px;
+            margin: 40px 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-green), var(--accent-green));
+            box-shadow: 0 0 10px var(--primary-green);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            border: 1px solid rgba(118, 196, 66, 0.12);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(6px);
+            box-shadow: 0 8px 25px rgba(118, 196, 66, 0.14);
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -58px;
+            top: 22px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            border: 4px solid #2d5016;
+            box-shadow: 0 0 12px var(--primary-green);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover:before {
+            transform: scale(1.15);
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-green);
+            font-family: 'Fredoka One', cursive;
+            margin-bottom: 8px;
+        }
+
+        .progress-container {
+            margin: 12px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--light-green));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1.6s ease-out;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: progressShine 2s linear infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.9em;
+            opacity: 0.85;
+        }
+
+        .demo-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 18px;
+            padding: 28px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            padding: 12px 18px;
+            background: rgba(118, 196, 66, 0.14);
+            border: 2px solid var(--primary-green);
+            color: white;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75em;
+            text-transform: uppercase;
+        }
+
+        .demo-btn:hover {
+            background: var(--primary-green);
+            transform: scale(1.03);
+        }
+
+        .demo-output {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-green);
+            min-height: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 4em;
+            }
+            
+            .card {
+                padding: 30px 18px;
+            }
+            
+            .card h2 {
+                font-size: 2.6em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .demo-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 2.2em;
+            opacity: 0.8;
+            z-index: 100;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+            40% { transform: translateX(-50%) translateY(-12px) scale(1.05); }
+            60% { transform: translateX(-50%) translateY(-6px) scale(1.02); }
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading-frog {
+            font-size: 10em;
+            animation: jumpBig 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes jumpBig {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-40px) rotate(5deg); }
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--light-green));
+            border-radius: 3px;
+            width: 0%;
+            animation: load 2s ease-out forwards;
+        }
+
+        @keyframes load {
+            to { width: 100%; }
+        }
+
+        .loading-text {
+            margin-top: 14px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.95em;
+            color: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- Layar Loading -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-frog">🐸</div>
+        <div class="loading-bar">
+            <div class="loading-fill"></div>
+        </div>
+        <div class="loading-text">Memuat Pitch Deck Frog Run...</div>
+    </div>
+
+    <!-- Daun Jatuh -->
+    <div class="floating-leaves" id="floatingLeaves"></div>
+
+    <!-- Navigasi -->
+    <div class="nav" id="nav">
+        <div class="nav-dot active" onclick="scrollToSection(0)" data-tooltip="Beranda"></div>
+        <div class="nav-dot" onclick="scrollToSection(1)" data-tooltip="Overview"></div>
+        <div class="nav-dot" onclick="scrollToSection(2)" data-tooltip="Gameplay"></div>
+        <div class="nav-dot" onclick="scrollToSection(3)" data-tooltip="Seni"></div>
+        <div class="nav-dot" onclick="scrollToSection(4)" data-tooltip="Pasar"></div>
+        <div class="nav-dot" onclick="scrollToSection(5)" data-tooltip="Keunggulan"></div>
+        <div class="nav-dot" onclick="scrollToSection(6)" data-tooltip="Roadmap"></div>
+        <div class="nav-dot" onclick="scrollToSection(7)" data-tooltip="Aksi"></div>
+    </div>
+
+    <!-- Section 0: Hero / Title -->
+    <section class="section hero visible" data-section="0">
+        <div class="container">
+            <div class="interactive-frog" onclick="playJumpSound()">🐸</div>
+            <h1>🐸 FROG RUN</h1>
+            <p class="tagline">A tiny frog on an endless run — Run, Leap, Survive.</p>
+            <p class="subtitle">Frog Run adalah endless runner pixel art: sederhana, adiktif, dan dirancang untuk sesi cepat yang membuat pemain kembali lagi.</p>
+        </div>
+    </section>
+
+    <!-- Section 1: Game Overview & Character -->
+    <section class="section" data-section="1">
+        <div class="container">
+            <div class="card">
+                <h2>🎮 Game Overview & Character</h2>
+                <div class="highlight-box">
+                    <h3>Ringkasan Singkat</h3>
+                    <p><strong>Frog Run</strong> adalah endless runner 2D sidescroller. Pemain mengendalikan <strong>Frogo</strong>, seekor katak lincah, untuk bertahan sejauh mungkin sambil menghindari berbagai rintangan di hutan.</p>
+                </div>
+
+                <h3>Karakter & Antagonis</h3>
+                <ul>
+                    <li><strong>Protagonis:</strong> Frogo — katak hijau yang gesit dan mudah dikenali.</li>
+                    <li><strong>Rintangan:</strong> Tunggul pohon, barrel, batu, badak (daratan), dan burung (udara).</li>
+                    <li><strong>Setting:</strong> Hutan tropis dengan latar parallax dan elemen dinamis.</li>
+                </ul>
+
+                <h3>Genre & Platform</h3>
+                <p><strong>Genre:</strong> Endless Runner, Sidescroller. <strong>Platform:</strong> Web (HTML5), PC (Windows/Mac/Linux), portable ke Mobile. Engine: Godot Engine.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Core Gameplay Loop -->
+    <section class="section" data-section="2">
+        <div class="container">
+            <div class="card">
+                <h2>🕹 Core Gameplay Loop</h2>
+                <h3>Cara Bermain</h3>
+                <p>Frogo berlari otomatis ke kanan; pemain menekan <strong>Spasi</strong> untuk lompat dan <strong>Panah Bawah</strong> untuk menunduk, menghindari rintangan dan bertahan selama mungkin untuk mendapatkan high score.</p>
+
+                <h3>Kontrol & Mekanik Inti</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Kontrol</h4>
+                        <p><strong>Lompat (Spasi):</strong> Hindari rintangan darat.<br><strong>Menunduk (↓):</strong> Hindari rintangan udara.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Kesulitan Progresif</h4>
+                        <p>Kecepatan meningkat seiring skor; rintangan muncul lebih rapat dan dalam kelompok pada skor lebih tinggi.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Prosedural</h4>
+                        <p>Level diciptakan secara prosedural dengan jarak acak antara rintangan untuk variasi tak berujung.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Victory / Defeat</h4>
+                        <p>Tidak ada kemenangan akhir (endless). Kalah saat bertabrakan — skor dicatat ke leaderboard.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Inti Gameplay</h3>
+                    <p>Sesi singkat, respon cepat, reward instan — formula yang mendorong replayability tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Visual Style & Moodboard -->
+    <section class="section" data-section="3">
+        <div class="container">
+            <div class="card">
+                <h2>🎨 Visual Style & Moodboard</h2>
+                <h3>Gaya Visual</h3>
+                <p>Pixel art 16–32px, warna cerah bertema hutan tropis, parallax background 3–5 lapis untuk kedalaman, sprite Frogo dengan animasi run/jump/duck.</p>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Animasi Frogo</h4>
+                        <p>Run, Jump, Duck, Idle — frame sederhana tapi ekspresif (blinking, tongue twitch).</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Background</h4>
+                        <p>Parallax: pohon jauh, tengah, semak, foreground — transisi siang/malam ringan untuk variasi visual.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>UI & Font</h4>
+                        <p>Pixel font konsisten, HUD minimal: skor & high score, tombol restart/quit/leaderboard di layar Game Over.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Audio</h4>
+                        <p>Chiptune ringan untuk musik latar, 10–20 SFX (jump, game over, hit, achievement) dengan gaya retro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Target Audience & Market -->
+    <section class="section" data-section="4">
+        <div class="container">
+            <div class="card">
+                <h2>📊 Target Audience & Peluang Pasar</h2>
+                <h3>Target Audience</h3>
+                <p>Pemain kasual usia 8–45, penggemar game cepat & shareable, pengguna mobile/web yang ingin permainan singkat dan adiktif.</p>
+
+                <h3>Peluang & Strategi</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Distribusi</h4>
+                        <p>Web (instant play), lalu store build untuk PC & mobile. Link share untuk virality.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Monetisasi</h4>
+                        <p>Iklan berhadiah, pembelian kosmetik (skins), opsi remove-ads.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Go-to-Market</h4>
+                        <p>Peluncuran lunak web → optimasi → store release → kampanye media sosial & influencer micro.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Metrik Target</h4>
+                        <p>Retensi tinggi, DAU meningkat lewat social sharing, ARPU ringan untuk model freemium.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Keunggulan Pasar</h3>
+                    <p>Gabungan formula sederhana (T-Rex style) + karakter lovable + visual siap share membuat Frog Run mudah viral dan cepat diterima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Unique Selling Points -->
+    <section class="section" data-section="5">
+        <div class="container">
+            <div class="card">
+                <h2>✨ Unique Selling Points</h2>
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🐸</div>
+                        <div>
+                            <h4>Karakter Ikonik</h4>
+                            <p>Frogo mudah diingat dan cocok untuk aset brand / merchandise sederhana.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <h4>Mekanik Ganda Sederhana</h4>
+                            <p>Lompat + menunduk memberi kedalaman strategis tanpa kerumitan kontrol.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <div>
+                            <h4>Pixel Art Siap Media Sosial</h4>
+                            <p>Palet cerah dan overlay skor membuat screenshot mudah dibagikan.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <div>
+                            <h4>Kesulitan Adaptif</h4>
+                            <p>Spawn berbasis performa pemain untuk meminimalkan frustrasi dan menjaga flow.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💾</div>
+                        <div>
+                            <h4>Very Lightweight</h4>
+                            <p>Target build kecil, load cepat, optimal untuk Web & low-end devices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Budget Overview & Tim -->
+    <section class="section" data-section="6">
+        <div class="container">
+            <div class="card">
+                <h2>💼 Budget Overview & Tim</h2>
+
+                <h3>Estimasi Anggaran (Indie / MVP)</h3>
+                <ul>
+                    <li><strong>Pixel Art & Animasi:</strong> Rp 1.000.000 – 2.500.000</li>
+                    <li><strong>Musik & SFX:</strong> Rp 500.000 – 1.500.000</li>
+                    <li><strong>Development (Godot):</strong> Biaya developer/internal atau bagi hasil</li>
+                    <li><strong>Testing & Deployment:</strong> Rp 500.000</li>
+                    <li><strong>Total Estimasi:</strong> Rp 2.000.000 – 4.500.000 (versi lean)</li>
+                </ul>
+
+                <h3>Tim</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Game Designer / Programmer</h4>
+                        <p>A. RAHMAT RAFGALI RAJA — implementasi loop inti & build cross-platform (Godot).</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Pixel Artist</h4>
+                        <p>ASRI — sprite, background, UI pixel.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Composer / SFX</h4>
+                        <p>Freelance — theme & SFX chiptune.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Ops & Marketing</h4>
+                        <p>1 orang (kontrak) — soft launch, influencer outreach, store ops.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Roadmap & Rencana Pengembangan -->
+    <section class="section" data-section="7">
+        <div class="container">
+            <div class="card">
+                <h2>🛤 Rencana Pengembangan (Roadmap)</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item visible">
+                        <h4>Fase 1: Loop Inti (Minggu 1–3)</h4>
+                        <p>Kontrol dasar, spawn rintangan, skor, MVP yang dapat dimainkan.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Fase 2: Seni & Audio (Minggu 4–6)</h4>
+                        <p>Sprite lengkap, parallax, musik & SFX, penyempurnaan UI.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Fase 3: Fitur Tambahan & Beta (Minggu 7–9)</h4>
+                        <p>Leaderboard, sharing, optimasi mobile, analytics, closed beta.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Fase 4: Peluncuran & Scale (Minggu 10–12)</h4>
+                        <p>Rilis global, kampanye pemasaran, live ops & event musiman.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Estimasi Waktu</h3>
+                    <p>MVP playable dalam ~3 minggu, peluncuran penuh dalam 12 minggu tergantung sumber daya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Call to Action -->
+    <section class="section cta-section" data-section="8">
+        <div class="container">
+            <div class="card" style="text-align:center;">
+                <h2 style="font-size: 3em; margin-bottom: 12px;">🚀 Siap Melompat?</h2>
+                <p style="font-size:1.05em; opacity:0.95; max-width:900px; margin: 0 auto 18px;">
+                    Frog Run adalah game endless runner yang sederhana, adiktif, dan siap viral — cocok untuk MVP cepat dan skala selanjutnya. Kami mencari partner untuk mengakselerasi pengembangan dan pemasaran.
+                </p>
+
+                <div class="grid" style="margin-top:30px;">
+                    <div class="grid-item">
+                        <h4>💰 Pendanaan</h4>
+                        <p>Rp400 juta (contoh) untuk 12 minggu pengembangan + dukungan go-to-market.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🤝 Kemitraan</h4>
+                        <p>Penerbit/pemasaran: dukungan distribusi dan kampanye influencer.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🎮 Kolaborasi Teknis</h4>
+                        <p>Ingin bantu coding, porting mobile, atau integrasi analytics — ayo kolaborasi.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>📱 Minta Demo</h4>
+                        <p>Hubungi kami untuk prototype playable & walkthrough cepat.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top:28px;">
+                    <a href="mailto:kemitraan@frogrun.id?subject=Permintaan%20Kemitraan%20Frog%20Run" class="cta-button">📧 Diskusi Kemitraan</a>
+                    <a href="#" class="cta-button" style="background: linear-gradient(135deg, var(--accent-green) 0%, #4a8528 100%);">📄 Lihat GDD Lengkap</a>
+                    <a href="#" class="cta-button" style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);">🎮 Minta Demo</a>
+                </div>
+
+                <p style="margin-top:30px; opacity:0.85; font-style:italic;">
+                    "Satu lompatan kecil untuk katak, satu lompatan besar untuk game kasual!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="scroll-indicator">⬇</div>
+
+    <script>
+        // Audio sederhana untuk interaksi
+        let audioContext;
+        function initAudio() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playJumpSound() {
+            if (!audioContext) initAudio();
+            const o = audioContext.createOscillator();
+            const g = audioContext.createGain();
+            o.connect(g);
+            g.connect(audioContext.destination);
+            o.type = 'square';
+            o.frequency.value = 800;
+            o.start();
+            g.gain.setValueAtTime(0.25, audioContext.currentTime);
+            o.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.12);
+            g.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.12);
+            setTimeout(() => o.stop(), 130);
+        }
+
+        // Loading screen hide
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const ls = document.getElementById('loadingScreen');
+                ls.style.opacity = '0';
+                setTimeout(() => ls.style.display = 'none', 500);
+            }, 900);
+        });
+
+        // Floating leaves
+        function createFloatingLeaves() {
+            const leavesContainer = document.getElementById('floatingLeaves');
+            const leafTypes = ['🍃','🌿','🍂'];
+            setInterval(() => {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.textContent = leafTypes[Math.floor(Math.random()*leafTypes.length)];
+                leaf.style.left = Math.random()*100 + '%';
+                leaf.style.animationDuration = (Math.random()*4 + 3) + 's';
+                leaf.style.animationDelay = Math.random()*2 + 's';
+                leaf.style.fontSize = (Math.random()*1.2 + 0.9) + 'em';
+                leavesContainer.appendChild(leaf);
+                setTimeout(()=> leaf.remove(), 8000);
+            }, 900);
+        }
+
+        // Demo controls (simple text feedback)
+        function simulateJump() {
+            const out = document.getElementById('demoOutput');
+            out.innerHTML = '<div style="color:#76c442;font-weight:700;">🦘 LOMPAT!</div><div style="opacity:0.85;margin-top:8px;">Frogo melompat — +10 poin, hitbox melewati rintangan darat.</div>';
+            playJumpSound();
+        }
+
+        function simulateDuck() {
+            const out = document.getElementById('demoOutput');
+            out.innerHTML = '<div style="color:#9fd65f;font-weight:700;">🦆 MENUNDUK!</div><div style="opacity:0.85;margin-top:8px;">Frogo menunduk — menghindari rintangan udara untuk 0.8s.</div>';
+        }
+
+        function simulateSpeed() {
+            const out = document.getElementById('demoOutput');
+            out.innerHTML = '<div style="color:#ffde59;font-weight:700;">⚡ KECEPATAN NAIK!</div><div style="opacity:0.85;margin-top:8px;">Kecepatan bertambah, spawn rintangan lebih rapat — tingkat kesulitan meningkat.</div>';
+            const bar = document.getElementById('progressFill');
+            if (bar) {
+                let w = 0;
+                const t = setInterval(()=> {
+                    w += 8;
+                    bar.style.width = w + '%';
+                    if (w >= 65) clearInterval(t);
+                }, 80);
+            }
+        }
+
+        // Statistik angka sederhana (animasi saat muncul)
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number[data-target]');
+            stats.forEach(stat => {
+                const target = stat.getAttribute('data-target');
+                if (!target) return;
+                let val = 0;
+                const n = parseFloat(target.replace(/[^\d.]/g,''));
+                const suffix = target.replace(/[0-9.,]/g,'');
+                const step = Math.max(1, Math.floor(n/60));
+                const timer = setInterval(() => {
+                    val += step;
+                    if (val >= n) {
+                        val = n;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = val.toLocaleString() + suffix;
+                }, 20);
+            });
+        }
+
+        // Timeline reveal & section observer
+        const sections = document.querySelectorAll('.section');
+        const navDots = document.querySelectorAll('.nav-dot');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const idx = parseInt(entry.target.dataset.section);
+                    navDots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+                }
+            });
+        }, { threshold: 0.25 });
+
+        sections.forEach(s => observer.observe(s));
+
+        function scrollToSection(i) {
+            sections[i].scrollIntoView({behavior:'smooth'});
+        }
+
+        // Init
+        createFloatingLeaves();
+        animateStats();
+
+        // CTA interactions
+        document.querySelectorAll('.cta-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (btn.href.startsWith('mailto:')) {
+                    // allow mailto
+                    return;
+                }
+                e.preventDefault();
+                alert('Terima kasih! Aksi dicatat — hubungi melalui email untuk langkah selanjutnya.');
+            });
+        });
+    </script>
+</body>
+</html>
